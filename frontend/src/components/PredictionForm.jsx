@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import {
   Wallet, CalendarClock, DoorOpen, BedDouble, Users, User, Compass, MapPin,
@@ -5,9 +6,9 @@ import {
 } from 'lucide-react';
 import './PredictionForm.css';
 
-const API_URL = 'http://127.0.0.1:8000/predict';
+// Local development + deployed backend support
+const API_URL = `${(import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000').replace(/\/$/, '')}/predict`;
 
-// `name` values are the exact JSON keys expected by the FastAPI backend.
 const FIELDS = [
   { name: 'MedInc', label: 'Median Income', icon: Wallet, hint: 'Block-group median income, in tens of thousands of USD (e.g. 8.3 = $83,000).', placeholder: '8.3252' },
   { name: 'HouseAge', label: 'House Age', icon: CalendarClock, hint: 'Median age of houses in the district, in years.', placeholder: '41' },
@@ -19,10 +20,15 @@ const FIELDS = [
   { name: 'Longitude', label: 'Longitude', icon: MapPin, hint: 'East–west position within California (about -124.4 to -114.3).', placeholder: '-122.23' },
 ];
 
-// Example *inputs* only (first record of the California Housing dataset). No result is faked.
 const SAMPLE = {
-  MedInc: '8.3252', HouseAge: '41', AveRooms: '6.984127', AveBedrms: '1.023810',
-  Population: '322', AveOccup: '2.555556', Latitude: '37.88', Longitude: '-122.23',
+  MedInc: '8.3252',
+  HouseAge: '41',
+  AveRooms: '6.984127',
+  AveBedrms: '1.023810',
+  Population: '322',
+  AveOccup: '2.555556',
+  Latitude: '37.88',
+  Longitude: '-122.23',
 };
 
 const EMPTY = Object.fromEntries(FIELDS.map((f) => [f.name, '']));
@@ -42,32 +48,46 @@ export default function PredictionForm({ onResult }) {
     setError('');
 
     const payload = {};
+
     for (const { name, label } of FIELDS) {
       const num = Number(values[name]);
+
       if (values[name].trim() === '' || !Number.isFinite(num)) {
         setError(`Please enter a valid number for "${label}".`);
         return;
       }
+
       payload[name] = num;
     }
 
     setLoading(true);
+
     try {
       const res = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      if (!res.ok) throw new Error(`Server responded with status ${res.status}.`);
+
+      if (!res.ok) {
+        throw new Error(`Server responded with status ${res.status}.`);
+      }
+
       const data = await res.json();
-      if (typeof data.predicted_value !== 'number' || typeof data.predicted_value_dollars !== 'number') {
+
+      if (
+        typeof data.predicted_value !== 'number' ||
+        typeof data.predicted_value_dollars !== 'number'
+      ) {
         throw new Error('Unexpected response from the prediction server.');
       }
+
       onResult(data);
+
     } catch (err) {
       setError(
         err instanceof TypeError
-          ? 'Could not reach the prediction server. Make sure FastAPI is running at http://127.0.0.1:8000.'
+          ? 'Could not connect to the prediction server. Please check the backend URL and CORS settings.'
           : err.message
       );
     } finally {
@@ -82,7 +102,13 @@ export default function PredictionForm({ onResult }) {
           <h3>District Details</h3>
           <p>Enter the 8 California Housing features used by the model.</p>
         </div>
-        <button type="button" className="pf__sample" onClick={() => setValues(SAMPLE)} disabled={loading}>
+
+        <button
+          type="button"
+          className="pf__sample"
+          onClick={() => setValues(SAMPLE)}
+          disabled={loading}
+        >
           <Wand2 size={16} /> Fill sample inputs
         </button>
       </div>
@@ -93,6 +119,7 @@ export default function PredictionForm({ onResult }) {
             <span className="pf__label">
               {label} <code>{name}</code>
             </span>
+
             <span className="pf__control">
               <Icon size={18} className="pf__icon" />
               <input
@@ -108,6 +135,7 @@ export default function PredictionForm({ onResult }) {
                 required
               />
             </span>
+
             <span className="pf__hint">{hint}</span>
           </label>
         ))}
@@ -119,10 +147,15 @@ export default function PredictionForm({ onResult }) {
         </div>
       )}
 
-      <button type="submit" className={`pf__submit ${loading ? 'is-loading' : ''}`} disabled={loading}>
+      <button
+        type="submit"
+        className={`pf__submit ${loading ? 'is-loading' : ''}`}
+        disabled={loading}
+      >
         {loading ? (
           <>
-            <Loader2 size={20} className="pf__spin" /> Analyzing district data…
+            <Loader2 size={20} className="pf__spin" />
+            Analyzing district data…
           </>
         ) : (
           <>
