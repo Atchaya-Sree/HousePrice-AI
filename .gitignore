@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+frontend/dist/
+
+# Environment files
+.env
+.env.*
+
+# Editor
+.vscode/
+
+# OS
+.DS_Store
+
+
+backend/model.pkl

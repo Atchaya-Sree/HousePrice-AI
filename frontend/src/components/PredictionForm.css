@@ -1,0 +1,103 @@
+.pf {
+  position: relative;
+  padding: 36px;
+  border-radius: 28px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--border);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.pf::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(56, 213, 255, 0.5), transparent 40%, rgba(124, 58, 237, 0.5));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.pf__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+.pf__top h3 { font-size: 1.5rem; }
+.pf__top p { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+.pf__sample {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 16px; border-radius: 999px;
+  background: var(--glass); border: 1px solid var(--border);
+  color: var(--cyan); font-size: 0.85rem; font-weight: 500; cursor: pointer;
+  transition: background 0.25s, transform 0.25s;
+}
+.pf__sample:hover:not(:disabled) { background: var(--glass-strong); transform: translateY(-2px); }
+
+.pf__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 22px; }
+.pf__field { display: flex; flex-direction: column; gap: 8px; }
+.pf__label { font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.pf__label code {
+  font-size: 0.7rem; font-weight: 500; color: var(--purple-soft);
+  background: rgba(124, 58, 237, 0.15); padding: 2px 8px; border-radius: 6px;
+}
+.pf__control { position: relative; display: block; }
+.pf__icon {
+  position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+  color: var(--muted); transition: color 0.25s, transform 0.25s; pointer-events: none;
+}
+.pf__control input {
+  width: 100%; padding: 15px 16px 15px 46px;
+  font-size: 1rem; color: var(--text);
+  background: rgba(6, 8, 24, 0.55);
+  border: 1px solid var(--border); border-radius: 14px;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s, transform 0.25s;
+}
+.pf__control input::placeholder { color: rgba(142, 152, 196, 0.5); }
+.pf__control input:hover { border-color: rgba(255, 255, 255, 0.28); }
+.pf__control input:focus {
+  outline: none; border-color: var(--blue);
+  background: rgba(10, 16, 48, 0.8);
+  box-shadow: 0 0 0 4px rgba(47, 140, 255, 0.18), 0 0 24px rgba(47, 140, 255, 0.2);
+  transform: translateY(-1px);
+}
+.pf__control:focus-within .pf__icon { color: var(--cyan); transform: translateY(-50%) scale(1.15); }
+.pf__hint { font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+
+.pf__error {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin-top: 24px; padding: 14px 16px; border-radius: 14px;
+  background: rgba(251, 113, 133, 0.1); border: 1px solid rgba(251, 113, 133, 0.35);
+  color: #fecdd3; font-size: 0.9rem;
+}
+.pf__error svg { flex-shrink: 0; margin-top: 2px; color: var(--danger); }
+
+.pf__submit {
+  position: relative; overflow: hidden;
+  margin-top: 28px; width: 100%; padding: 18px 24px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font-size: 1.05rem; font-weight: 700; color: #fff; cursor: pointer;
+  border: 0; border-radius: 16px;
+  background: linear-gradient(110deg, #2f8cff, #7c3aed, #2f8cff);
+  background-size: 200% 100%;
+  box-shadow: 0 12px 40px rgba(47, 140, 255, 0.35);
+  transition: transform 0.25s, box-shadow 0.25s, background-position 0.6s;
+}
+.pf__submit:hover:not(:disabled) {
+  transform: translateY(-3px); background-position: 100% 0;
+  box-shadow: 0 18px 50px rgba(124, 58, 237, 0.5);
+}
+.pf__submit:active:not(:disabled) { transform: translateY(0); }
+.pf__submit:disabled { cursor: wait; opacity: 0.9; }
+.pf__submit.is-loading::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
+  transform: translateX(-100%);
+  animation: pf-shimmer 1.3s infinite;
+}
+.pf__spin { animation: pf-spin 0.9s linear infinite; }
+@keyframes pf-spin { to { transform: rotate(360deg); } }
+@keyframes pf-shimmer { to { transform: translateX(100%); } }
+
+@media (max-width: 700px) {
+  .pf { padding: 24px 18px; border-radius: 22px; }
+  .pf__grid { grid-template-columns: 1fr; }
+}
