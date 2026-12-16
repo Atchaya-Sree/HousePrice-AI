@@ -1,8 +1,6 @@
-(.venv) C:\Users\nvatc\OneDrive\Documents\HousePrice>python -c "import sklearn, pandas, joblib, fastapi; print('Python packages:'); print('scikit-learn:', sklearn.__version__); print('pandas:', pandas.__version__); print('joblib:', joblib.__version__); print('fastapi:', fastapi.__version__)"
-Python packages:
-scikit-learn: 1.9.1
-pandas: 3.1.2
-joblib: 1.6.0
-fastapi: 0.168.1
 
-(.venv) C:\Users\nvatc\OneDrive\Documents\HousePrice>
+fastapi==0.168.1
+uvicorn[standard]
+pandas==3.1.2
+scikit-learn==1.9.1
+joblib==1.6.0
