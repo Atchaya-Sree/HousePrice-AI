@@ -34,6 +34,6 @@ model = RandomForestRegressor(
 model.fit(X_train, y_train)
 
 # Save trained model
-joblib.dump(model, "backend/model.pkl")
+joblib.dump(model, "backend/model.pkl", compress=3)
 
 print("Model saved successfully!")
