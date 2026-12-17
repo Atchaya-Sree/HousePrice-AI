@@ -12,7 +12,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-      "https://houseprice-ai-predictor.netlify.app/"
+        "https://houseprice-ai-predictor.netlify.app"
     ],
     allow_credentials=True,
     allow_methods=["*"],
